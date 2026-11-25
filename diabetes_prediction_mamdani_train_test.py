@@ -306,7 +306,9 @@ family["no"] = fuzz.trimf(
 family["yes"] = fuzz.trimf(
     family.universe, [0, 1, 1]
 )
-
+# Visualise output membership functions
+family.view()
+plt.show()
 
 # ---------------- FUZZY OUTPUT VARIABLE ----------------
 
@@ -614,6 +616,37 @@ print(train_data["prediction"].value_counts())
 print("\nTesting predictions:")
 print(test_data["prediction"].value_counts())
 
+# ============================================================
+# RISK SCORE DISTRIBUTION HISTOGRAM
+# ============================================================
+
+plt.figure(figsize=(8,5))
+
+plt.hist(
+    test_data["risk_score"],
+    bins=20,
+    color="steelblue",
+    edgecolor="black"
+)
+
+plt.title("Distribution of Diabetes Risk Scores")
+plt.xlabel("Risk Score")
+plt.ylabel("Frequency")
+
+plt.tight_layout()
+plt.show()
+
+# ============================================================
+# RISK SCORE DESCRIPTIVE STATISTICS
+# ============================================================
+
+print("\nRISK SCORE DESCRIPTIVE STATISTICS - TEST DATA")
+print("---------------------------------------------")
+
+print("Mean   :", round(test_data["risk_score"].mean(), 2))
+print("Median :", round(test_data["risk_score"].median(), 2))
+print("Minimum:", round(test_data["risk_score"].min(), 2))
+print("Maximum:", round(test_data["risk_score"].max(), 2))
 
 # ============================================================
 # 11. MODEL EVALUATION
@@ -799,4 +832,3 @@ print("\nThe Mamdani fuzzy system evaluation is complete.")
 # The fuzzy rules and membership functions were predefined.
 # No parameters were learned from the training partition.
 # The test partition was kept separate for independent evaluation.
-
