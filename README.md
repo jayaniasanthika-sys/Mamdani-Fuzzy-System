@@ -53,6 +53,7 @@ Family history	No, Yes
 The implementation uses:
 - Triangular membership functions (trimf)
 - Trapezoidal membership functions (trapmf)
+
 2. Fuzzy Rule Base
 The system contains 16 predefined IF–THEN rules that map combinations of input conditions to diabetes risk categories.
 
@@ -65,6 +66,7 @@ Examples of rules include:
 - IF glucose is high AND BMI is obese THEN risk is high.
 - IF glucose is normal AND BMI is overweight THEN risk is medium.
 - IF glucose is low AND BMI is normal THEN risk is low.
+
 3. Mamdani Inference Engine
 The inference engine evaluates the rules using the fuzzy membership degrees.
 
@@ -72,8 +74,10 @@ The implementation uses:
 - Minimum (min) for logical AND and implication.
 - Maximum (max) for aggregation.
 These operations are handled by the scikit-fuzzy control system when the simulation is computed.
+
 4. Aggregation
 The outputs of the activated rules are combined into one aggregated fuzzy output using the maximum operator.
+
 5. Defuzzification
 The aggregated fuzzy output is converted into a crisp risk score using the centroid defuzzification method.
 
@@ -119,7 +123,34 @@ Diabetes-Prediction-Fuzzy-Logic/
 ├── requirements.txt
 └── .gitignore
 The dataset file diabd.csv must be supplied separately if it is not included in the repository.
-Installation and Execution
+
+# Artificial Neuro Fuzzy Inference System
+Diabetes Prediction Using Artificial Neuro Fuzzy Inference System
+Project Overview
+This project implements a diabetes risk prediction system using a Artificial Neuro Fuzzy Inference System in Python. The model was implemented as a first-order Sugeno system, where the final output is a crisp value. It follows a five-layer architecure: 
+1. Layer: Fuzzification using a Gaussian membership function
+2. Layer: Rule evaluation
+3. Layer: Normalisation
+4. Layer: Consequent
+5. Layer: Output aggregation
+
+
+The system uses four input variables:
+- Age
+- Body Mass Index (BMI)
+- Glucose level
+- Family history of diabetes
+
+The inputs were scaled to the range [0,1] using Mamdani universe of discourse. 
+
+## Datasets
+The data was split into traning and test sets using an 80/20 stratified split. An additional validation set of 846 records were used for model optimisation, early stopping and threshold selection.
+
+
+
+
+
+# Installation and Execution
 1. Clone the repository
 Replace YOUR-USERNAME and YOUR-REPOSITORY with the GitHub account and repository details.
 git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
@@ -137,8 +168,10 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 5. Add the dataset
 Place diabd.csv in the same directory as the Python script.
-6. Run the script
-python diabetes_prediction_mamdani_train_test.py
+
+7. Run the script
+## Mamdani FIS
+1. python diabetes_prediction_mamdani_train_test.py
 The script prints the training and testing evaluation results and displays the generated plots.
 Important Considerations and Limitations
 - The fuzzy membership functions, rules and classification threshold are predefined.
@@ -148,5 +181,11 @@ Important Considerations and Limitations
 - The glucose scale and units must be checked against the dataset before interpreting the predictions.
 - An independent test partition provides a more informative assessment than evaluating only on the records used during development. However, it does not by itself establish clinical validity.
 - This project is intended for academic and educational purposes. It is not a medical diagnostic tool.
+
+## ANFIS
+1. Choose the virtual environment or the recent Python-based one
+2. Click "run" on top of the notebook named "anfis_diabetes.ipynb"
+The script prints the training and testing evaluation results and displays the generated plots.
+
 Disclaimer
 This project is developed for academic and educational purposes only. Its predictions must not be used as a substitute for professional medical advice, diagnosis or treatment.
