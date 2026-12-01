@@ -180,12 +180,11 @@ Important Considerations and Limitations
 - The threshold of 50 is a predefined decision threshold and is not automatically optimised.
 - The glucose scale and units must be checked against the dataset before interpreting the predictions.
 - An independent test partition provides a more informative assessment than evaluating only on the records used during development. However, it does not by itself establish clinical validity.
-- This project is intended for academic and educational purposes. It is not a medical diagnostic tool.
 
 ## ANFIS
 1. Choose the virtual environment or the recent Python-based one
 2. Click "run" on top of the notebook named "anfis_diabetes.ipynb"
 The script prints the training and testing evaluation results and displays the generated plots.
 
-Disclaimer
+# Disclaimer
 This project is developed for academic and educational purposes only. Its predictions must not be used as a substitute for professional medical advice, diagnosis or treatment.
